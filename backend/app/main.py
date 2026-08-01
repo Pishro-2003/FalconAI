@@ -1,6 +1,12 @@
 from fastapi import FastAPI
-app = FastAPI()
-@app.get("/")
-def read_root():
-    return{"message": "Falcon AI is running"}
+from app.market import get_market_price
 
+app = FastAPI(title="Falcon AI")
+
+@app.get("/")
+def home():
+    return{"message": "Falcon AI Running"}
+
+@app.get("/market")
+def market():
+    return get_market_price()
