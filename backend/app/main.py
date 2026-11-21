@@ -1,4 +1,6 @@
+# main.py - falconAI API Entrypoint
 from fastapi import FastAPI
+
 from app.market import get_market_price
 
 app = FastAPI(title="Falcon AI")
